@@ -1,0 +1,17 @@
+app:
+  name: book-service
+  env: dev
+
+server:
+  grpc_port: 
+
+database:
+  host: 
+  port: 
+  user: 
+  password: 
+  dbname: 
+  sslmode: 
+
+logger:
+  level: 
