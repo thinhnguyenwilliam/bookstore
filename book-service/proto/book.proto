@@ -1,0 +1,89 @@
+// bookstore/book-service/proto/book.proto
+syntax = "proto3";
+
+package book;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/thinhnguyenwilliam/bookstore/book-service/proto;proto";
+
+// ===== MODEL =====
+message Book {
+  int64 id = 1;
+  string title = 2;
+  string author = 3;
+  int32 stock = 4;
+  int64 price = 5; // đơn vị: VND hoặc cents
+  string category = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+// ===== GET =====
+message GetBookRequest {
+  int64 id = 1;
+}
+
+message GetBookResponse {
+  Book book = 1;
+}
+
+// ===== LIST =====
+message ListBooksRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+
+  // filter nâng cao
+  string search = 3;
+  string category = 4;
+}
+
+message ListBooksResponse {
+  repeated Book books = 1;
+  int32 total = 2;
+}
+
+// ===== CREATE =====
+message CreateBookRequest {
+  string title = 1;
+  string author = 2;
+  int32 stock = 3;
+  int64 price = 4;
+  string category = 5;
+}
+
+message CreateBookResponse {
+  Book book = 1;
+}
+
+// ===== UPDATE =====
+message UpdateBookRequest {
+  int64 id = 1;
+  string title = 2;
+  string author = 3;
+  int32 stock = 4;
+  int64 price = 5;
+  string category = 6;
+}
+
+message UpdateBookResponse {
+  Book book = 1;
+}
+
+// ===== DELETE =====
+message DeleteBookRequest {
+  int64 id = 1;
+}
+
+message DeleteBookResponse {
+  bool success = 1;
+}
+
+// ===== SERVICE =====
+service BookService {
+  rpc GetBook(GetBookRequest) returns (GetBookResponse);
+  rpc ListBooks(ListBooksRequest) returns (ListBooksResponse);
+  rpc CreateBook(CreateBookRequest) returns (CreateBookResponse);
+  rpc UpdateBook(UpdateBookRequest) returns (UpdateBookResponse);
+  rpc DeleteBook(DeleteBookRequest) returns (DeleteBookResponse);
+}
